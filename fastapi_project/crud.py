@@ -1,12 +1,12 @@
 from http.client import HTTPException
-
 from sqlalchemy.orm import Session
 from models import Cars
-from schemas import *
+import models
+import schemas
+import auth
 
 
-
-def create_car(db: Session, car: CarCreate):
+def create_car(db: Session, car: schemas.CarCreate):
     db_car = Cars(**car.dict())
     db.add(db_car)
     db.commit()
@@ -23,7 +23,7 @@ def get_cars(db: Session, skip: int = 0, limit: int = 100):
     cars = db.query(Cars).offset(skip).limit(limit).all()
     return cars
 
-def update_car(db: Session, car_id: int, car: CarUpdate):
+def update_car(db: Session, car_id: int, car: schemas.CarUpdate):
     db_car = get_car_by_id(db, car_id)
 
     if not db_car:
